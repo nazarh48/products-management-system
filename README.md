@@ -9,7 +9,7 @@ A production-style coding assessment project with a .NET 8 ASP.NET Core Web API,
 - Dashboard summary calculated from SQL Server data: inventory value, colour/category charts, recent products, and low-stock products.
 - Angular standalone app with responsive sidebar, header, profile dropdown, light/dark themes, loading states, validation errors, delete confirmation, and toast notifications.
 - EF Core Code First migration named `InitialCreate`.
-- Unit and integration test projects. Tests are present but were not executed, as requested.
+- Unit and integration test projects covering validation, auth, protected endpoints, colour filtering, duplicate SKU handling, and product workflows.
 
 ## Technology Stack
 
@@ -133,7 +133,7 @@ Run tests when desired:
 dotnet test backend/Products.sln
 ```
 
-The test suite was intentionally not executed during this build, per the assessment instructions.
+The suite currently includes 10 unit tests and 5 integration tests.
 
 ## Architecture
 
