@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/.angular/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.local
+*.user
+*.suo
+*.log
+TestResults/
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+@let user = auth.user();
+@if (user) {
+  <div class="profile">
+    <button #menuButton class="profile-button" type="button" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="open.update(value => !value)">
+      <span class="avatar">{{ user.avatarInitials }}</span>
+      <span class="identity">
+        <strong>{{ user.fullName }}</strong>
+        <small>{{ user.role }}</small>
+      </span>
+    </button>
+
+    @if (open()) {
+      <section class="menu" role="menu">
+        <div class="menu-head">
+          <span class="avatar large">{{ user.avatarInitials }}</span>
+          <div>
+            <strong>{{ user.fullName }}</strong>
+            <span>{{ user.email }}</span>
+            <small>{{ user.role }}</small>
+          </div>
+        </div>
+        <a routerLink="/profile" role="menuitem" (click)="open.set(false)">View Profile</a>
+        <a routerLink="/settings" role="menuitem" (click)="open.set(false)">Account Settings</a>
+        <button type="button" role="menuitem" (click)="theme.toggle()">{{ theme.mode() === 'dark' ? 'Light theme' : 'Dark theme' }}</button>
+        <button type="button" role="menuitem" class="logout" (click)="logout()">Logout</button>
+      </section>
+    }
+  </div>
+}

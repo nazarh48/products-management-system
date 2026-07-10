@@ -1,0 +1,57 @@
+.settings-page,
+.page-heading,
+.settings-card {
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+.settings-card {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.segmented {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 4px;
+}
+
+.segmented button {
+  min-width: 90px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--primary);
+  color: white;
+}
+
+@media (max-width: 680px) {
+  .settings-card {
+    grid-template-columns: 1fr;
+  }
+}

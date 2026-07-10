@@ -1,0 +1,53 @@
+<section class="details-page">
+  @if (loading()) {
+    <div class="card product-skeleton"></div>
+  } @else if (notFound()) {
+    <div class="empty-state">
+      <h3>Product not found</h3>
+      <p>This product may have been deleted.</p>
+      <a class="btn primary" routerLink="/products">Back to products</a>
+    </div>
+  } @else if (product(); as item) {
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">{{ item.category }}</p>
+        <h2>{{ item.name }}</h2>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" routerLink="/products">Back</a>
+        <a class="btn primary" [routerLink]="['/products', item.id, 'edit']">Edit</a>
+        <button class="btn danger" type="button" (click)="confirmOpen.set(true)">Delete</button>
+      </div>
+    </div>
+
+    <article class="card detail-card">
+      <div class="hero">
+        <span class="product-mark">{{ item.colour[0] }}</span>
+        <div>
+          <span class="badge">{{ item.isActive ? 'Active' : 'Inactive' }}</span>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description || 'No description provided.' }}</p>
+        </div>
+      </div>
+
+      <dl>
+        <div><dt>SKU</dt><dd>{{ item.sku }}</dd></div>
+        <div><dt>Colour</dt><dd>{{ item.colour }}</dd></div>
+        <div><dt>Category</dt><dd>{{ item.category }}</dd></div>
+        <div><dt>Price</dt><dd>${{ item.price | number:'1.2-2' }}</dd></div>
+        <div><dt>Stock</dt><dd>{{ item.stockQuantity }}</dd></div>
+        <div><dt>Created</dt><dd>{{ item.createdAtUtc | date:'medium' }}</dd></div>
+        <div><dt>Updated</dt><dd>{{ item.updatedAtUtc ? (item.updatedAtUtc | date:'medium') : 'Never' }}</dd></div>
+      </dl>
+    </article>
+
+    <app-confirm-dialog
+      [open]="confirmOpen()"
+      title="Delete product"
+      [message]="'Delete ' + item.name + '? This operation cannot be undone.'"
+      confirmText="Delete"
+      [busy]="deleting()"
+      (cancelled)="confirmOpen.set(false)"
+      (confirmed)="deleteProduct()" />
+  }
+</section>

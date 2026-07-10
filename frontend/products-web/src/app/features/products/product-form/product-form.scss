@@ -1,0 +1,53 @@
+.form-page,
+.page-heading {
+  display: grid;
+  gap: 18px;
+}
+
+.page-heading {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+h2 {
+  margin: 0;
+}
+
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.product-skeleton {
+  min-height: 360px;
+}
+
+@media (max-width: 720px) {
+  .page-heading,
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+}

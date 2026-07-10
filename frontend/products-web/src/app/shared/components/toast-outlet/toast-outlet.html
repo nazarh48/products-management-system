@@ -1,0 +1,7 @@
+<div class="toast-region" aria-live="polite" aria-atomic="true">
+  @for (toast of notifications.toasts(); track toast.id) {
+    <button class="toast" [class]="toast.kind" type="button" (click)="notifications.dismiss(toast.id)">
+      <span>{{ toast.message }}</span>
+    </button>
+  }
+</div>

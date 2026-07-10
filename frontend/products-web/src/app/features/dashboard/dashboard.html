@@ -1,0 +1,96 @@
+<section class="page-grid">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Live inventory overview</p>
+      <h2>Products Dashboard</h2>
+    </div>
+    <a class="btn primary" routerLink="/products/new">Add Product</a>
+  </div>
+
+  @if (loading()) {
+    <div class="stats-grid">
+      @for (item of [1,2,3,4]; track item) {
+        <div class="card skeleton"></div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <h3>Could not load dashboard</h3>
+      <p>{{ error() }}</p>
+      <button class="btn primary" type="button" (click)="load()">Retry</button>
+    </div>
+  } @else if (summary(); as data) {
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Total products</span>
+        <strong>{{ data.totalProducts }}</strong>
+        <small>{{ data.distinctColours }} distinct colours</small>
+      </article>
+      <article class="stat-card">
+        <span>Inventory value</span>
+        <strong>${{ data.totalInventoryValue | number:'1.0-0' }}</strong>
+        <small>Across all stock</small>
+      </article>
+      <article class="stat-card warning">
+        <span>Low stock</span>
+        <strong>{{ data.lowStockProducts }}</strong>
+        <small>{{ data.outOfStockProducts }} out of stock</small>
+      </article>
+      <article class="stat-card success">
+        <span>Active products</span>
+        <strong>{{ data.activeProducts }}</strong>
+        <small>Ready for sale</small>
+      </article>
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="card chart-card">
+        <h3>Products by colour</h3>
+        <div class="chart-box">
+          <canvas baseChart type="doughnut" [data]="colourChart()" [options]="chartOptions()"></canvas>
+        </div>
+      </article>
+
+      <article class="card chart-card">
+        <h3>Products by category</h3>
+        <div class="chart-box">
+          <canvas baseChart type="bar" [data]="categoryChart()" [options]="chartOptions()"></canvas>
+        </div>
+      </article>
+
+      <article class="card table-card">
+        <h3>Recently added</h3>
+        <div class="compact-table">
+          @for (product of data.recentlyAddedProducts; track product.id) {
+            <a [routerLink]="['/products', product.id]" class="table-row">
+              <span>
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.sku }}</small>
+              </span>
+              <span class="badge">{{ product.colour }}</span>
+              <span>${{ product.price }}</span>
+            </a>
+          }
+        </div>
+      </article>
+
+      <article class="card table-card">
+        <h3>Low-stock watchlist</h3>
+        <div class="compact-table">
+          @for (product of data.lowStockProductList; track product.id) {
+            <a [routerLink]="['/products', product.id]" class="table-row">
+              <span>
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.category }}</small>
+              </span>
+              <span class="progress"><i [style.width.%]="product.stockQuantity * 10"></i></span>
+              <span>{{ product.stockQuantity }} left</span>
+            </a>
+          } @empty {
+            <p class="muted">No low-stock products right now.</p>
+          }
+        </div>
+      </article>
+    </div>
+  }
+</section>

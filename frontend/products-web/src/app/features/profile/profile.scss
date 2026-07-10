@@ -1,0 +1,51 @@
+.profile-page,
+.page-heading,
+.profile-card {
+  display: grid;
+  gap: 18px;
+}
+
+.page-heading {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+.profile-card {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+@media (max-width: 680px) {
+  .page-heading,
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+}

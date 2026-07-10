@@ -1,0 +1,26 @@
+<aside class="sidebar" [class.collapsed]="collapsed" [class.open]="drawerOpen" aria-label="Primary navigation">
+  <div class="brand">
+    <span class="brand-mark">PM</span>
+    @if (!collapsed) {
+      <span class="brand-copy">
+        <strong>Products</strong>
+        <small>Management</small>
+      </span>
+    }
+  </div>
+
+  <nav>
+    @for (item of navItems; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }" [title]="item.label" (click)="closeDrawer.emit()">
+        <span class="nav-icon">{{ item.icon }}</span>
+        @if (!collapsed) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <button class="collapse" type="button" (click)="toggleCollapsed.emit()" [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+    {{ collapsed ? '>' : '<' }}
+  </button>
+</aside>

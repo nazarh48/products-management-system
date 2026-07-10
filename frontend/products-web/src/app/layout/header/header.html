@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="title-group">
+    <button class="icon-button mobile-menu" type="button" aria-label="Open navigation" (click)="openMenu.emit()">M</button>
+    <div>
+      <p class="breadcrumb">Products Management</p>
+      <h1>{{ title() }}</h1>
+    </div>
+  </div>
+
+  <div class="actions">
+    <label class="search">
+      <span>Search</span>
+      <input type="search" placeholder="Search products" aria-label="Header search">
+    </label>
+    <button class="icon-button" type="button" [attr.aria-label]="theme.mode() === 'dark' ? 'Use light theme' : 'Use dark theme'" (click)="theme.toggle()">
+      {{ theme.mode() === 'dark' ? 'L' : 'D' }}
+    </button>
+    <button class="icon-button notification" type="button" aria-label="Notifications">
+      N
+      <span>3</span>
+    </button>
+    <app-profile-menu />
+  </div>
+</header>

@@ -1,0 +1,155 @@
+<section class="products-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Catalogue operations</p>
+      <h2>Products</h2>
+    </div>
+    <a class="btn primary" routerLink="/products/new">Add Product</a>
+  </div>
+
+  <form class="filters card" [formGroup]="filterForm">
+    <label>
+      Search
+      <input type="search" formControlName="search" placeholder="Name, SKU, category">
+    </label>
+    <label>
+      Colour
+      <select formControlName="colour">
+        <option value="">All colours</option>
+        @for (colour of colours(); track colour) {
+          <option [value]="colour">{{ colour }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Category
+      <select formControlName="category">
+        <option value="">All categories</option>
+        @for (category of categories(); track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Status
+      <select formControlName="isActive">
+        <option value="">All</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </label>
+    <label>
+      Sort
+      <select formControlName="sortBy">
+        <option value="createdAtUtc">Created</option>
+        <option value="name">Name</option>
+        <option value="price">Price</option>
+        <option value="stockQuantity">Stock</option>
+      </select>
+    </label>
+    <label>
+      Direction
+      <select formControlName="sortDirection">
+        <option value="desc">Desc</option>
+        <option value="asc">Asc</option>
+      </select>
+    </label>
+    <div class="filter-actions">
+      <button class="btn ghost" type="button" (click)="clearFilters()">Clear</button>
+      <button class="btn ghost" type="button" (click)="load()">Refresh</button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <div class="card product-skeleton"></div>
+    <div class="card product-skeleton"></div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <h3>Unable to load products</h3>
+      <p>{{ error() }}</p>
+      <button class="btn primary" type="button" (click)="load()">Retry</button>
+    </div>
+  } @else if (result(); as page) {
+    <div class="list-meta">
+      <strong>{{ page.totalCount }} products</strong>
+      <span>Page {{ page.pageNumber }} of {{ page.totalPages || 1 }}</span>
+    </div>
+
+    @if (page.items.length === 0) {
+      <div class="empty-state">
+        <h3>No products found</h3>
+        <p>Try a different search or filter combination.</p>
+        <button class="btn ghost" type="button" (click)="clearFilters()">Clear filters</button>
+      </div>
+    } @else {
+      <div class="table-card card">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>SKU</th>
+              <th>Colour</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of page.items; track product.id) {
+              <tr>
+                <td><strong>{{ product.name }}</strong></td>
+                <td>{{ product.sku }}</td>
+                <td><span class="colour-dot" [style.background]="colourStyle(product.colour)"></span>{{ product.colour }}</td>
+                <td>{{ product.category }}</td>
+                <td>${{ product.price | number:'1.2-2' }}</td>
+                <td>{{ product.stockQuantity }}</td>
+                <td><span class="badge" [class.muted]="!product.isActive">{{ product.isActive ? 'Active' : 'Inactive' }}</span></td>
+                <td>{{ product.createdAtUtc | date:'mediumDate' }}</td>
+                <td class="row-actions">
+                  <a class="icon-button" [routerLink]="['/products', product.id]" title="View">V</a>
+                  <a class="icon-button" [routerLink]="['/products', product.id, 'edit']" title="Edit">E</a>
+                  <button class="icon-button danger-text" type="button" title="Delete" (click)="confirmDelete(product)">X</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="product-cards">
+        @for (product of page.items; track product.id) {
+          <article class="card product-card">
+            <div>
+              <strong>{{ product.name }}</strong>
+              <span>{{ product.sku }}</span>
+            </div>
+            <p><span class="colour-dot" [style.background]="colourStyle(product.colour)"></span>{{ product.colour }} / {{ product.category }}</p>
+            <p>${{ product.price | number:'1.2-2' }} / {{ product.stockQuantity }} in stock</p>
+            <div class="row-actions">
+              <a class="btn ghost" [routerLink]="['/products', product.id]">View</a>
+              <a class="btn ghost" [routerLink]="['/products', product.id, 'edit']">Edit</a>
+              <button class="btn danger" type="button" (click)="confirmDelete(product)">Delete</button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" type="button" (click)="previousPage()" [disabled]="page.pageNumber <= 1">Previous</button>
+        <button class="btn ghost" type="button" (click)="nextPage()" [disabled]="page.pageNumber >= page.totalPages">Next</button>
+      </div>
+    }
+  }
+
+  <app-confirm-dialog
+    [open]="!!productToDelete()"
+    title="Delete product"
+    [message]="'Delete ' + (productToDelete()?.name ?? 'this product') + '? This operation cannot be undone.'"
+    confirmText="Delete"
+    [busy]="deleting()"
+    (cancelled)="productToDelete.set(null)"
+    (confirmed)="deleteProduct()" />
+</section>

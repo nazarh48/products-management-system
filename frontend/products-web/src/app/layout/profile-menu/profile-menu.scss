@@ -1,0 +1,110 @@
+.profile {
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 5px 9px 5px 5px;
+  cursor: pointer;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 800;
+}
+
+.avatar.large {
+  width: 48px;
+  height: 48px;
+}
+
+.identity {
+  display: grid;
+  text-align: left;
+}
+
+.identity small,
+.menu span,
+.menu small {
+  color: var(--text-secondary);
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 290px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-lg);
+  padding: 10px;
+  animation: menu-in 130ms ease;
+}
+
+.menu-head {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-head div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+a,
+.menu button {
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+a:hover,
+.menu button:hover {
+  background: var(--surface);
+}
+
+.logout {
+  color: var(--danger);
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 620px) {
+  .identity {
+    display: none;
+  }
+
+  .menu {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    top: 72px;
+    width: auto;
+  }
+}
